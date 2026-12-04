@@ -16,7 +16,10 @@ Turns the inbox into a short decision list. Drafts answers; sends only what the 
 
 ## Flow
 
-### 1. Fetch
+### 1. Who is waiting
+Start with `awaiting_reply`: people whose latest reply was interested or neutral and who got nothing from us since, interested first, then by company temperature, then oldest. If the user only asked "who do I owe a reply?", that list is the answer; go to step 3 for them.
+
+### 1b. Fetch the rest
 `list_inbox_messages` with `unread=true` (add `campaign_id` if the user named a campaign). Page with `cursor` until done or until 50 messages, then ask before going on.
 
 ### 2. Group

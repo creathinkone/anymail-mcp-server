@@ -15,7 +15,9 @@ If the user did not name a campaign, call `list_campaigns` (status `active` firs
 Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
 
 ### 2. Collect
-For each campaign: `get_campaign_stats` (totals, funnel, per step, per variant). Add `get_campaign` only when settings matter (mailboxes, schedule, status details); its totals repeat the stats.
+Start with `campaign_summary` (one call per campaign): a ready paragraph with sent, replies, interested, bounces, the best and weakest step and one suggestion. For a quick "how is it going?" that paragraph is the answer; read it out and stop. A campaign with nothing sent says so instead of showing zeros.
+
+For a full report add `get_campaign_stats` (totals, funnel, per step, per variant). Add `get_campaign` only when settings matter (mailboxes, schedule, status details); its totals repeat the stats. If bounces are high, `diagnose_deliverability` says why.
 
 ### 3. Report
 Keep it short. In this order:

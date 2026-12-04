@@ -16,9 +16,9 @@ Exclusions, health checks and erasure. Several actions here cannot be undone or 
 - Lifting one with `delete_suppression` (by id) makes the person reachable again: confirm first, and ask why if the address came from an unsubscribe.
 
 ## Health check
-1. `list_mailboxes`: status, daily limit, sent today and domain health for every mailbox in one call.
-2. `list_domains` for the per-domain view of SPF, DKIM and DMARC if needed.
-3. Report in plain words what is not ok and what to fix in DNS. A brand new mailbox should start with a low daily limit and grow over a few weeks.
+1. `diagnose_deliverability` first (pass `mailbox_id` for one mailbox): one list of problems, critical first, each with what to fix and a link. It covers SPF, DKIM and DMARC per domain, bounce rate per mailbox, young domains, frozen mailboxes and risky content in active campaigns. An empty list means nothing to fix; records that could not be checked are never reported as missing.
+2. `list_mailboxes` when you need status, daily limit and sent today for every mailbox; `list_domains` for the per-domain view.
+3. Report in plain words what is not ok and what to fix, using the `fix` text from the diagnosis. A brand new mailbox should start with a low daily limit and grow over a few weeks.
 4. Change a mailbox's `daily_limit`, `from_name` or `active` with `update_mailbox` after the user agrees. The current signature cannot be read through the API, so change `signature` only when the user gives the complete new text.
 
 ## Something looks wrong

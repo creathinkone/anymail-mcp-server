@@ -2,7 +2,7 @@
 
 Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [anymail](https://anymail.watch), a cold email outreach tool. It lets an MCP client (Claude, Cursor, or anything that speaks Streamable HTTP) manage prospects, campaigns, replies, mailboxes and webhooks in your anymail workspace.
 
-This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a Claude Code plugin and 7 guided skills. The server itself is hosted by anymail and its source is proprietary.
+This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a Claude Code plugin and 8 guided skills. The server itself is hosted by anymail and its source is proprietary.
 
 | | |
 |---|---|
