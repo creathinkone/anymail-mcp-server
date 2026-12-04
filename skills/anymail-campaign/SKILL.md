@@ -34,13 +34,15 @@ Write the steps with `add_step`:
 - Steps 2 and 3: empty subject so they stay in the thread, `delay_days` 3 and 4, each shorter than the one before and adding something new, not "just following up".
 - Plain text (`content_format` plain) unless the user asks for HTML.
 
+Stop the sequence for anyone who replied: `set_sequence_condition` with `predicate` replied, `negated` true, `on_no` stop, at `after_step` 1 and 2 (before each follow-up). If the user wants a phone call in the sequence, add it with `add_manual_task` (`task_type` call); anymail never sends or waits for tasks, the team does them.
+
 Offer one A/B test on step 1 with `add_variant`. Test one thing at a time, usually the subject.
 
 ### 5. Schedule
 Ask about sending hours and days if the user cares; otherwise the workspace schedule applies. Set them with `update_campaign` (`schedule`, `timezone`, `use_prospect_timezone`, `daily_enroll_limit`).
 
 ### 6. Review
-Call `list_steps` and show the whole sequence, the mailboxes, the audience size and the schedule. Ask for changes; apply them with `update_step` or `update_variant`.
+Call `list_steps` and show the whole sequence (steps and their conditions and tasks in `nodes`), the mailboxes, the audience size and the schedule. Ask for changes; apply them with `update_step` or `update_variant`.
 
 ### 7. Start
 Only after explicit approval: `start_campaign`. On 409, read the issues it returns (empty step, missing fields, prospects active elsewhere), explain them in plain words and propose a fix.
