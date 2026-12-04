@@ -26,6 +26,14 @@ Or from the shell:
 claude plugin install anymail --marketplace creathinkone/anymail-mcp-server
 ```
 
+## Install in Gemini CLI
+
+```bash
+gemini extensions install https://github.com/creathinkone/anymail-mcp-server
+```
+
+Gemini CLI connects to the hosted server and asks you to sign in to anymail on first use.
+
 ## Skills
 
 Skills are optional: the MCP tools work on their own. The skills add guided workflows on top, with confirmation before anything sends email or cannot be undone.
