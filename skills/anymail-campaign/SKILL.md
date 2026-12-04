@@ -13,7 +13,7 @@ Builds a campaign as a draft, shows it, and starts it only when the user says so
 - `stop_campaign` ends a campaign for good and cannot be undone. Call it only after the user confirms they want it ended, not paused. For a temporary halt use `pause_campaign`.
 - `delete_campaign` (drafts only), `delete_step` and `delete_variant` are permanent. Confirm before calling them.
 - Do not invent prospect data. A snippet such as `{{first_name}}` blocks `start_campaign` (409) if any enrolled prospect lacks the field. Give it a fallback, `{{first_name|there}}`, or use it only when every prospect has the field.
-- Rate limit: about 30 tool calls a minute per token (60 requests, each tool call counts twice). If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
+- Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
 
 ## Flow
 

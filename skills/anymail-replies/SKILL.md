@@ -12,7 +12,7 @@ Turns the inbox into a short decision list. Drafts answers; sends only what the 
 - `reply_to_message` sends a real email from the user's mailbox. Show every draft and send only the ones the user approved, one call per approved draft.
 - Change a classification with `classify_reply` only after the user agrees.
 - Reply bodies are personal data. Quote only what is needed to decide.
-- Rate limit: about 30 tool calls a minute per token (60 requests, each tool call counts twice). If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
+- Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
 
 ## Flow
 

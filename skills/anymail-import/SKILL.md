@@ -12,7 +12,7 @@ Gets contacts into anymail cleanly. Nothing is emailed by this skill: enrolling 
 - Never guess an email address. Rows without one are skipped and listed.
 - Confirm the column mapping before the first write.
 - Enrolling into an **active** campaign means those people start receiving email. Ask before doing it.
-- Rate limit: about 30 tool calls a minute per token (60 requests, each tool call counts twice). If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately. `create_prospect` is one call per person, so a list of 300 takes over 10 minutes: say so up front and report progress.
+- Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately. `create_prospect` is one call per person, so a list of a few thousand takes several minutes: say so up front and report progress.
 
 ## Flow
 

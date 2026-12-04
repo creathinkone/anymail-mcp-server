@@ -12,7 +12,7 @@ Read-only analysis. Read-only access is enough.
 ### 1. Pick the scope
 If the user did not name a campaign, call `list_campaigns` (status `active` first) and ask which one, or offer a summary of active campaigns. Each campaign costs at least one call; for more than 10 campaigns, ask which ones matter or summarise the 10 most recent.
 
-Rate limit: about 30 tool calls a minute per token (60 requests, each tool call counts twice). If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
+Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
 
 ### 2. Collect
 For each campaign: `get_campaign_stats` (totals, funnel, per step, per variant). Add `get_campaign` only when settings matter (mailboxes, schedule, status details); its totals repeat the stats.

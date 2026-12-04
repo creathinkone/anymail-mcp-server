@@ -2,7 +2,7 @@
 
 Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [anymail](https://anymail.watch), a cold email outreach tool. It lets an MCP client (Claude, Cursor, or anything that speaks Streamable HTTP) manage prospects, campaigns, replies, mailboxes and webhooks in your anymail workspace.
 
-This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a Claude Code plugin and 6 guided skills. The server itself is hosted by anymail and its source is proprietary.
+This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a Claude Code plugin and 7 guided skills. The server itself is hosted by anymail and its source is proprietary.
 
 | | |
 |---|---|
@@ -37,6 +37,7 @@ Skills are optional: the MCP tools work on their own. The skills add guided work
 | `anymail-report` | Funnel, reply rate, per-step and per-variant results, hot accounts, and at most three concrete changes. Read-only. |
 | `anymail-import` | Turns a pasted list or CSV into prospects: maps fields, skips duplicates and bad rows, enrols in batches of up to 200. |
 | `anymail-hygiene` | Blocks addresses or whole domains, checks SPF/DKIM/DMARC and mailbox limits, pauses campaigns, handles GDPR erasure. |
+| `anymail-context` | When a company, domain or email comes up in any conversation, checks the account quietly and speaks up only if it is hot, suppressed or reading your offer. Answers "what's hot today?". Read-only. |
 | `anymail-pipeline` | Runs a full outbound loop with other connected tools: find and enrich people (FullEnrich, Clay, Apollo...), import, launch, hand interested replies to your CRM. |
 
 Ask in plain words, for example "review my replies" or "how is the Q4 campaign doing"; the matching skill loads by itself.

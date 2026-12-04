@@ -7,7 +7,7 @@ description: "Use when the user wants to keep anymail sending safe and compliant
 
 Exclusions, health checks and erasure. Several actions here cannot be undone or restart sending, so each one is confirmed.
 
-- Rate limit: about 30 tool calls a minute per token (60 requests, each tool call counts twice). If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
+- Rate limit: 300 tool calls a minute per token. If a tool returns HTTP 429, wait the number of seconds it gives in "Retry after N seconds" before the next call; do not retry immediately.
 
 ## Exclude
 - `add_suppression` takes an email address (`jane@acme.com`) or a bare domain (`acme.com`). A domain blocks everyone at that company, in every campaign, from the next send attempt. Never suppress a public mail provider domain (gmail.com, outlook.com, yahoo.com, icloud.com, wp.pl and the like); suppress the single address instead.
