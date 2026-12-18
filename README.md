@@ -44,6 +44,7 @@ Skills are optional: the MCP tools work on their own. The skills add guided work
 | `anymail-replies` | Groups unread replies (interested, maybe later, not interested), fixes classifications with your OK, drafts answers and sends the ones you approve. |
 | `anymail-report` | Funnel, reply rate, per-step and per-variant results, hot accounts, and at most three concrete changes. Read-only. |
 | `anymail-import` | Turns a pasted list or CSV into prospects: maps fields, skips duplicates and bad rows, enrols in batches of up to 200. |
+| `anymail-mailboxes` | Connects one mailbox or imports up to 100 with SMTP/IMAP, signatures and sending settings: dry run first, per-row report, then a domain check. Woodpecker CSV columns work as is. |
 | `anymail-hygiene` | Blocks addresses or whole domains, checks SPF/DKIM/DMARC and mailbox limits, pauses campaigns, handles GDPR erasure. |
 | `anymail-research-to-campaign` | Takes a list from Apollo, Clay or a CSV, checks it against anymail history and today's capacity, drafts the sequence, scores every email with `check_message` and starts only after you approve. |
 | `anymail-context` | When a company, domain or email comes up in any conversation, checks the account quietly and speaks up only if it is hot, suppressed or reading your offer. Answers "what's hot today?". Read-only. |
