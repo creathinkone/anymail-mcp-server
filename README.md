@@ -81,11 +81,15 @@ Cursor (`.cursor/mcp.json`):
 
 Full guide, other clients and the complete tool list: https://developers.anymail.watch/mcp-server/
 
-## Tools
+## Tools and access
+
+The server has 69 tools, 33 of them read only, and 7 prompts.
 
 Read: `list_prospects`, `get_prospect`, `search_prospects`, `list_campaigns`, `get_campaign`, `get_campaign_stats`, `list_replies`, `list_inbox_messages`, `list_mailboxes`, `list_webhooks` and more.
 Write: `create_prospect`, `create_campaign`, `start_campaign`, `pause_campaign`, `enrol_prospects`, `reply_to_message`, `classify_reply`, `create_webhook` and more.
-Destructive tools (for example `delete_campaign`, `delete_prospect`) are marked with `destructiveHint`.
+Every write tool is marked with `destructiveHint`, so the client asks before a change. Tools that send email or reach another service, such as `start_campaign`, `reply_to_message` and `create_offer`, are also marked with `openWorldHint`.
+
+When you sign in you pick what the assistant can do: **Read only**, **Drafts** (the default: it adds prospects and prepares campaigns, a person on your team starts and sends) or **Full** (it can also start campaigns, send replies and offers), with an optional limit of new contacts per day. API tokens have the same three levels.
 
 ## Checking the commands
 
