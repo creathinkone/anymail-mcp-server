@@ -83,7 +83,7 @@ Full guide, other clients and the complete tool list: https://developers.anymail
 
 ## Tools and access
 
-The server has 70 tools, 34 of them read only, and 7 prompts. An agency connects once from a personal account and passes `workspace_id` to act on a client (`list_workspaces`, `list_agency_clients`).
+The server has 71 tools, 35 of them read only, and 7 prompts. An agency connects once from a personal account and passes `workspace_id` to act on a client (`list_workspaces`, `list_agency_clients`, `create_client_report_link` for a read-only client report link).
 
 Read: `list_prospects`, `get_prospect`, `search_prospects`, `list_campaigns`, `get_campaign`, `get_campaign_stats`, `list_replies`, `list_inbox_messages`, `list_mailboxes`, `list_webhooks` and more.
 Write: `create_prospect`, `create_campaign`, `start_campaign`, `pause_campaign`, `enrol_prospects`, `reply_to_message`, `classify_reply`, `create_webhook` and more.
