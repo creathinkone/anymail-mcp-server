@@ -41,4 +41,4 @@ For people that already existed, or when the campaign is active (after approval)
 Created, already existed, enrolled, skipped with reasons. If people were skipped for missing snippet fields, name the fields so the user can fill them or change the copy.
 
 ## Updating people
-`update_prospect` replaces the full record: send every field you want to keep, because omitted names, timezone and custom fields are cleared. Read the person with `get_prospect` first.
+`update_prospect` changes only the fields you send; omitted fields keep their value (send null to clear one). `custom_fields`, when sent, replaces the whole map, so read the person with `get_prospect` first and send the keys you want to keep.

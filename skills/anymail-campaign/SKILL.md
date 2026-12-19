@@ -34,18 +34,25 @@ Write the steps with `add_step`:
 - Steps 2 and 3: empty subject so they stay in the thread, `delay_days` 3 and 4, each shorter than the one before and adding something new, not "just following up".
 - Plain text (`content_format` plain) unless the user asks for HTML.
 
-Stop the sequence for anyone who replied: `set_sequence_condition` with `predicate` replied, `negated` true, `on_no` stop, at `after_step` 1 and 2 (before each follow-up). If the user wants a phone call in the sequence, add it with `add_manual_task` (`task_type` call); anymail never sends or waits for tasks, the team does them.
+A reply to a campaign email stops the sequence for that person automatically. For an explicit rule on the canvas, stop the sequence for anyone who replied: `set_sequence_condition` with `predicate` replied, `negated` true, `on_no` stop, at `after_step` 1 and 2 (before each follow-up). If the user wants a phone call in the sequence, add it with `add_manual_task` (`task_type` call); anymail never sends or waits for tasks, the team does them.
 
 Offer one A/B test on step 1 with `add_variant`. Test one thing at a time, usually the subject.
 
 ### 5. Schedule
-Ask about sending hours and days if the user cares; otherwise the workspace schedule applies. Set them with `update_campaign` (`schedule`, `timezone`, `use_prospect_timezone`, `daily_enroll_limit`).
+Ask about sending hours and days if the user cares; otherwise the workspace schedule applies. Set them with `update_campaign` (`schedule`, `timezone`, `use_prospect_timezone`, `daily_enroll_limit`). Sending on Saturday or Sunday needs both the campaign `schedule.send_days` and the mailbox setting `send_on_weekends: true` (`update_mailbox`); otherwise weekend steps wait for Monday.
+
+HTML steps (`content_format` html) are needed for open tracking, and opens and clicks are measured only when the workspace has a verified tracking domain (`get_setup_status`, item `tracking_domain`). Replies and offer reads are measured either way.
 
 ### 6. Review
 Call `list_steps` and show the whole sequence (steps and their conditions and tasks in `nodes`), the mailboxes, the audience size and the schedule. Ask for changes; apply them with `update_step` or `update_variant`.
 
 ### 7. Start
-Only after explicit approval: `start_campaign`. On 409, read the issues it returns (empty step, missing fields, prospects active elsewhere), explain them in plain words and propose a fix.
+Only after explicit approval: `start_campaign`. On 409, read the issues it returns (empty step, missing fields, prospects active elsewhere), explain them in plain words and propose a fix. A person can be active in only one campaign at a time: `enrol_prospects` reports them as `conflict`.
+
+The start runs a quality check on every step and A/B variant as written, with `{{snippets}}` not filled in. A step scoring below 60% naturalness blocks the start (`quality_gate_failed` with the flagged fragments). Generic lines ("just following up", "last reminder", "I wanted to reach out") fail; concrete, personal sentences pass. Check copy beforehand with `check_message` and rewrite only the flagged fragments.
+
+## An offer as the first step of a sequence
+A campaign has no "send offer" step, but an offer link can run through a sequence: `create_offer` with `send: false` for each person (it returns their personal `url`, with page-by-page read tracking), save it with `update_prospect` as `custom_fields.offer_url` (keep the other custom fields), then write the steps with `{{offer_url}}` in the body (a link or a button in HTML). Each person gets their own link, so reads are attributed to them in `get_offer`.
 
 ## Changing a running campaign
 Steps and mailboxes can be edited only while the campaign is a draft or paused. Suggest `pause_campaign`, make the change, show it, then `resume_campaign` (or `start_campaign`) after approval.
