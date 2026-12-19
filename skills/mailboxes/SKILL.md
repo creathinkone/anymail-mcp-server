@@ -1,5 +1,5 @@
 ---
-name: anymail-mailboxes
+name: mailboxes
 description: "Use when the user wants to connect sending mailboxes to anymail: one mailbox or a list or CSV of many (up to 100 per call), with SMTP/IMAP details, sender name, HTML signature, daily limit, pace, sending window and time zone, or wants to change these settings, add HTML signatures to existing mailboxes, or undo an import. Runs a dry run first, shows a per-row report, then imports and checks the domains. Triggers on: \"add a mailbox\", \"connect these inboxes\", \"import mailboxes\", \"upload this mailbox CSV\", \"move my mailboxes from Woodpecker\", \"set signatures\", \"change the sending limit\"."
 ---
 

@@ -2,7 +2,7 @@
 
 Remote [Model Context Protocol](https://modelcontextprotocol.io) server for [anymail](https://anymail.watch), a cold email outreach tool. It lets an MCP client (Claude, Cursor, or anything that speaks Streamable HTTP) manage prospects, campaigns, replies, mailboxes and webhooks in your anymail workspace.
 
-This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a Claude Code plugin and 8 guided skills. The server itself is hosted by anymail and its source is proprietary.
+This repository is the public distribution of the anymail MCP server: the MCP Registry manifest, a plugin for Claude Code, Claude (web and desktop) and Cowork with 12 commands. The server itself is hosted by anymail and its source is proprietary.
 
 | | |
 |---|---|
@@ -11,20 +11,20 @@ This repository is the public distribution of the anymail MCP server: the MCP Re
 | Auth | OAuth (sign in to anymail in the browser), or `Authorization: Bearer <token>` with a workspace API token (anymail → Settings → Integrations → API keys) |
 | Scope | Exactly what the anymail REST API v1 allows: same validation, workspace isolation and rate limit |
 
-## Install the Claude Code plugin
+## Install the plugin
 
-The plugin connects the MCP server and adds the skills below. After installing, run `/mcp`, select `anymail` and **Authenticate**: you sign in to anymail in the browser and pick the workspace and access level. No API key to copy.
+The plugin connects the MCP server and adds the commands below. The same plugin works in Claude Code, in Claude on the web and desktop, and in Cowork.
+
+Claude Code:
 
 ```
 /plugin marketplace add creathinkone/anymail-mcp-server
 /plugin install anymail@anymail
 ```
 
-Or from the shell:
+Or from the shell: `claude plugin install anymail --marketplace creathinkone/anymail-mcp-server`. Then run `/mcp`, select `plugin:anymail:anymail` and **Authenticate**: you sign in to anymail in the browser and pick the workspace and access level. No API key to copy.
 
-```bash
-claude plugin install anymail --marketplace creathinkone/anymail-mcp-server
-```
+Claude (web, desktop) and Cowork: **Customize**, **Plugins**, add the marketplace `creathinkone/anymail-mcp-server` and install `anymail`. Sign in to anymail when Claude asks to connect it. Skills need code execution turned on; on Team and Enterprise an admin may have to allow plugins.
 
 ## Install in Gemini CLI
 
@@ -34,23 +34,28 @@ gemini extensions install https://github.com/creathinkone/anymail-mcp-server
 
 Gemini CLI connects to the hosted server and asks you to sign in to anymail on first use.
 
-## Skills
+## Commands
 
-Skills are optional: the MCP tools work on their own. The skills add guided workflows on top, with confirmation before anything sends email or cannot be undone.
+Type `/` and pick a command, or just ask in plain words ("how is the Q1 campaign doing?"): the matching one loads by itself. In Claude Code the commands are namespaced by the plugin, for example `/anymail:campaign-stats Q1 DACH`. Each command asks for what is missing and answers its own questions with data from your workspace (campaigns, prospects, mailboxes, replies). Nothing sends email or cannot be undone without your OK in the chat.
 
-| Skill | What it does |
+| Command | What it does |
 |---|---|
-| `anymail-campaign` | Checks mailboxes and domain health, picks the audience, drafts a 3-step sequence with an optional A/B test, sets the schedule. Starts sending only after you say so. |
-| `anymail-replies` | Groups unread replies (interested, maybe later, not interested), fixes classifications with your OK, drafts answers and sends the ones you approve. |
-| `anymail-report` | Funnel, reply rate, per-step and per-variant results, hot accounts, and at most three concrete changes. Read-only. |
-| `anymail-import` | Turns a pasted list or CSV into prospects: maps fields, skips duplicates and bad rows, enrols in batches of up to 200. |
-| `anymail-mailboxes` | Connects one mailbox or imports up to 100 with SMTP/IMAP, signatures and sending settings: dry run first, per-row report, then a domain check. Woodpecker CSV columns work as is. |
-| `anymail-hygiene` | Blocks addresses or whole domains, checks SPF/DKIM/DMARC and mailbox limits, pauses campaigns, handles GDPR erasure. |
-| `anymail-research-to-campaign` | Takes a list from Apollo, Clay or a CSV, checks it against anymail history and today's capacity, drafts the sequence, scores every email with `check_message` and starts only after you approve. |
-| `anymail-context` | When a company, domain or email comes up in any conversation, checks the account quietly and speaks up only if it is hot, suppressed or reading your offer. Answers "what's hot today?". Read-only. |
-| `anymail-pipeline` | Runs a full outbound loop with other connected tools: find and enrich people (FullEnrich, Clay, Apollo...), import, launch, hand interested replies to your CRM. |
+| `/anymail:create-campaign` | Asks what kind of campaign (new outbound, re-engagement, maybe later, warm accounts, offer sequence, event), the goal and how many people that needs based on your past campaigns, then picks prospects and mailboxes from the workspace, writes and scores the sequence, and starts it only when you say so. |
+| `/anymail:campaign-stats <campaign>` | One campaign: funnel, reply and interested rate, bounces, steps, A/B variants, people still in the sequence, replies waiting for you, offers read, three changes. Read-only. |
+| `/anymail:weekly-report [period]` | All active campaigns side by side, interested replies, offers read, hot accounts, sending problems, plan usage, three priorities for next week. Read-only. |
+| `/anymail:follow-up [campaign or company]` | Who needs a next touch now (waiting for you, offer read without a reply, maybe later whose date has come, hot accounts) with a draft for each; sends the approved ones. |
+| `/anymail:offer <person or company>` | Writes an offer as a tracked page, shows the link and the email, sends after your OK. Also: who read which offer. |
+| `/anymail:replies [campaign]` | Unread replies in groups, classification fixes with your OK, drafts for the interested ones, sends the approved ones. |
+| `/anymail:research-to-campaign` | A list from Apollo, Clay or a CSV: checked against anymail history and today's capacity, sequence scored with `check_message`, started after approval. |
+| `/anymail:import` | A pasted list or CSV into prospects: maps fields, skips duplicates and bad rows, enrols in batches of up to 200. |
+| `/anymail:mailboxes` | Connects one mailbox or imports up to 100 with SMTP/IMAP, signatures and sending settings: dry run first, then a domain check. |
+| `/anymail:hygiene` | Blocks addresses or domains, checks SPF/DKIM/DMARC and mailbox limits, pauses campaigns, handles GDPR erasure. |
+| `/anymail:context` | When a company, domain or email comes up, checks the account quietly and speaks up only if it is hot, suppressed or reading your offer. Read-only. |
+| `/anymail:pipeline` | A full outbound loop with other connected tools: find and enrich people (FullEnrich, Clay, Apollo...), import, launch, hand interested replies to your CRM. |
 
-Ask in plain words, for example "review my replies" or "how is the Q4 campaign doing"; the matching skill loads by itself.
+Upgrading from 1.x: the commands lost their `anymail-` prefix (the plugin name already says it), `anymail-campaign` is now `create-campaign` and `anymail-report` is split into `campaign-stats` and `weekly-report`.
+
+The server's own [MCP prompts](https://developers.anymail.watch/mcp-server/#prompts) work without the plugin, for example `/mcp__anymail__campaign_report` in Claude Code.
 
 ## Connect the MCP server only
 
@@ -82,9 +87,9 @@ Read: `list_prospects`, `get_prospect`, `search_prospects`, `list_campaigns`, `g
 Write: `create_prospect`, `create_campaign`, `start_campaign`, `pause_campaign`, `enrol_prospects`, `reply_to_message`, `classify_reply`, `create_webhook` and more.
 Destructive tools (for example `delete_campaign`, `delete_prospect`) are marked with `destructiveHint`.
 
-## Checking the skills
+## Checking the commands
 
-`scripts/check-tools.py` verifies that every tool a skill mentions exists on the server:
+`scripts/check-tools.py` verifies that every tool a command mentions exists on the server:
 
 ```bash
 ANYMAIL_API_TOKEN=<token> python3 scripts/check-tools.py

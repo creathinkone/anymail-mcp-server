@@ -1,5 +1,5 @@
 ---
-name: anymail-hygiene
+name: hygiene
 description: "Use when the user wants to keep anymail sending safe and compliant: block an address or a whole domain, review or lift exclusions, pause campaigns when something looks wrong, check mailbox and domain health (SPF, DKIM, DMARC, daily limits), or handle a GDPR erasure request. Triggers on: \"don't email this company\", \"block this domain\", \"unsubscribe this person\", \"check my domains\", \"pause everything\", \"delete this person's data\", \"GDPR request\"."
 ---
 

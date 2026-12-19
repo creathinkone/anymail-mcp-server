@@ -1,5 +1,5 @@
 ---
-name: anymail-research-to-campaign
+name: research-to-campaign
 description: "Use when the user brings a researched list (from Apollo, Clay, a CSV or a research note) and wants to turn it into an anymail campaign: check the list against anymail history, size the campaign to today's mailbox capacity, draft the sequence, score every email and start only after explicit approval. Triggers on: \"here is my Apollo list, build a campaign\", \"turn this Clay export into outreach\", \"I researched these companies, write to them\", \"check this list and start a sequence\"."
 ---
 
@@ -24,10 +24,10 @@ Collect the domains or email addresses from the user's list (up to 500 per call;
 Compare the audience with the capacity from `check_list` (and `list_mailboxes` for which mailboxes are active and healthy). If the audience is larger than a few days of capacity, propose a `daily_enroll_limit` or a smaller first batch. Say the numbers, not just "it fits".
 
 ### 3. Bring the people in
-Items anymail does not know yet need prospects: switch to the anymail-import skill (or `create_prospect` for a handful). Then `create_campaign` as a draft with `mailbox_ids` and `prospect_ids`.
+Items anymail does not know yet need prospects: switch to the import skill (or `create_prospect` for a handful). Then `create_campaign` as a draft with `mailbox_ids` and `prospect_ids`.
 
 ### 4. Draft the sequence
-Write the steps with `add_step` as in the anymail-campaign skill: step 1 with a subject and 60-120 words, steps 2 and 3 shorter, empty subject, `delay_days` 3 and 4, plain text, one ask per email. Snippets such as `{{first_name}}` need a fallback (`{{first_name|there}}`).
+Write the steps with `add_step` as in the create-campaign skill: step 1 with a subject and 60-120 words, steps 2 and 3 shorter, empty subject, `delay_days` 3 and 4, plain text, one ask per email. Snippets such as `{{first_name}}` need a fallback (`{{first_name|there}}`).
 
 ### 5. Score every email
 Before saving each step (and each A/B variant), call `check_message` with its subject and body; pass `prospect_id` of one real prospect from the audience when the greeting uses a name. Rewrite exactly the fragments named in the findings and call `check_message` again until the verdict is `green`, or `yellow` with findings the user accepts. Stop after three rewrites of one email and show the user what still fails.

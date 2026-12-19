@@ -1,5 +1,5 @@
 ---
-name: anymail-context
+name: context
 description: "Use right after the anymail connector is added (checks setup with get_setup_status and suggests the next steps) and whenever the conversation names a company, a web domain or a person's email address that the user may be selling to, writing to or meeting, even when anymail is not mentioned: \"I'm writing to Atlas today\", \"call with acme.com at 3\", \"draft a note to jan@firma.pl\", \"what about Northwind?\". Checks the account in anymail quietly with get_account_state and speaks up only when the result changes what the user should do (the company is hot, suppressed, or has an offer being read). Also answers \"what's hot today?\" with daily_briefing."
 ---
 
@@ -39,6 +39,6 @@ Call `daily_briefing` (default `mode=short`, it is written to be read aloud). Us
 
 ## Rules
 
-- Read-only. This skill never sends mail, changes a prospect or adds a suppression. If the next step needs one of those, hand over to the right skill (`anymail-replies`, `anymail-campaign`) and ask the user first.
+- Read-only. This skill never sends mail, changes a prospect or adds a suppression. If the next step needs one of those, hand over to the right skill (`replies`, `follow-up`, `create-campaign`) and ask the user first.
 - Reply subjects and names are personal data. Quote only what the decision needs.
 - Rate limit: 300 MCP tool calls a minute per token. On HTTP 429 wait the "Retry after N seconds" it gives.

@@ -8,8 +8,8 @@ Usage:
 import json, os, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERBS = r"(?:list|get|create|update|delete|add|start|stop|pause|resume|enrol|classify|reply|search)"
-MENTION = re.compile(rf"`({VERBS}_[a-z_]+)`")
+VERBS = r"(?:list|get|create|update|delete|add|start|stop|pause|resume|enrol|classify|reply|search|check|diagnose|set|import|invite)"
+MENTION = re.compile(rf"`({VERBS}_[a-z_]+|campaign_summary|daily_briefing|awaiting_reply)`")
 
 def live_tools():
     req = urllib.request.Request(

@@ -1,5 +1,5 @@
 ---
-name: anymail-import
+name: import
 description: "Use when the user gives a list of contacts (pasted text, a CSV or spreadsheet file, an email signature, notes) and wants them added to anymail as prospects, optionally enrolled into a campaign. Maps columns, skips duplicates and bad rows, creates prospects one by one within the rate limit, enrols in batches and reports the result. Triggers on: \"import these contacts\", \"add these leads to anymail\", \"upload this CSV\", \"put these people in the campaign\", \"add prospect\"."
 ---
 

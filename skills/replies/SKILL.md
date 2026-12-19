@@ -1,11 +1,13 @@
 ---
-name: anymail-replies
+name: replies
 description: "Use when the user wants to go through replies to their anymail campaigns: read the unread inbox, check or fix reply classifications, draft answers to interested prospects and send the approved ones, and handle removal requests. Triggers on: \"review my replies\", \"what came in\", \"check the inbox\", \"answer the interested ones\", \"who replied to the campaign\"."
 ---
 
 # anymail replies
 
 Turns the inbox into a short decision list. Drafts answers; sends only what the user approves.
+
+If the user typed text after the command (Claude Code shows it as `ARGUMENTS:`), it is a campaign name: find its id with `list_campaigns` and pass it as `campaign_id` below.
 
 ## Rules
 
